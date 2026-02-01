@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine’s Day ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    p {
+      max-width: 600px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+    .heart {
+      font-size: 4rem;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4f81;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3rem;
+    }
+      .gallery {
+      margin-top: 30px;
+    }
+    .photos {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .photos img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+      .signature {
+      margin-top: 40px;
+      font-size: 1.2rem;
+      font-style: italic;
+      opacity: 0.95;
+    }
+      .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hearts span {
+      position: absolute;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+      .typing {
+      margin-top: 15px;
+      font-size: 1.5rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid rgba(255,255,255,0.75);
+      width: 0;
+      animation: caret 0.8s infinite;
+    }
+    @keyframes caret {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <div class="container">
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine’s Day, Precious Chinmeri, My Queen</h1>
+    <div class="typing" id="typing"></div>
+    <p>
+      From the moment you came into my life, everything became brighter.
+      This little website is just a tiny way to say how much you mean to me.
+    </p>
+
+    <div class="gallery">
+      <h2>MY QUEEN📸</h2>
+      <div class="photos">
+        <img src="photo1.jpg" alt="Our memory 1" />
+        <img src="photo2.jpg" alt="Our memory 2" />
+        <img src="photo3.jpg" alt="Our memory 3" />
+      </div>
+    </div>
+    <button onclick="showMessage()">Click for a Surprise 💌</button>
+    <div id="message" class="hidden-message">
+      You are my answered prayer, my peace on hard days, and my joy on the best ones. Loving you has changed my life in the most beautiful way, and choosing you will always be my favorite decision. You are my today, my tomorrow, and my forever Valentine 💖
+        <div class="signature">
+      Forever yours,<br />
+      <strong>Pedro</strong> 💖
+    </div>
+  </div>
+
+  <script>
+    // Typing animation
+    const text = "I love you more every day";
+    let index = 0;
+    const typingEl = document.getElementById('typing');
+
+    function typeText() {
+      if (index < text.length) {
+        typingEl.style.width = 'auto';
+        typingEl.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeText, 120);
+      }
+    }
+
+    window.onload = typeText;
+
+    function showMessage() {
+      document.getElementById('message').style.display = 'block';
+    }
+      // Falling hearts
+    const heartsContainer = document.querySelector('.hearts');
+    const heartEmojis = ['❤️','💖','💕','💘'];
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+  <div class="hearts"></div>
+</body>
+</html>
